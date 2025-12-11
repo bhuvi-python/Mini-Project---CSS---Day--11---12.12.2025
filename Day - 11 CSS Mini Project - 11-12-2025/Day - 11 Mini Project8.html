@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Caption Overlay on Hover</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f4f4f4;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Wrapper */
+    .img-wrapper {
+        position: relative; /* Required */
+        width: 350px;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    /* Image */
+    .img-wrapper img {
+        width: 100%;
+        display: block;
+    }
+
+    /* Caption Overlay */
+    .caption {
+        position: absolute; /* Required */
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        background: rgba(0,0,0,0.6);
+        color: white;
+        font-size: 18px;
+        text-align: center;
+
+        opacity: 0; /* Hidden by default */
+        transition: opacity 0.4s ease; /* Smooth effect */
+    }
+
+    /* Show caption on hover */
+    .img-wrapper:hover .caption {
+        opacity: 1;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="img-wrapper">
+    <img src="rose garden.jpg" alt="Sample Image">
+    <div class="caption">Beautiful Rose Garden</div>
+</div>
+
+</body>
+</html>

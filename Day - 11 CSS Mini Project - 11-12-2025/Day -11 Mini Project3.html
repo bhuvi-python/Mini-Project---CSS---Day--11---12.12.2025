@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sticky Navigation Bar</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+        position: sticky;    /* Required */
+        top: 0;              /* Stick to top */
+        background: #333;
+        color: white;
+        padding: 15px 20px;
+        font-size: 18px;
+        z-index: 999;        /* Stay above content */
+    }
+
+    nav ul {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 25px;
+        list-style: none;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    /* PAGE SECTIONS */
+    section {
+        padding: 50px 20px;
+        height: 400px;      /* Large height for scroll demo */
+    }
+
+    section:nth-child(even) {
+        background: #f4f4f4;
+    }
+
+    h2 {
+        margin-top: 0;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Sticky Navigation Bar -->
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Scrollable Sections -->
+<section id="home">
+    <h2>Home Section</h2>
+    <p>Scroll down to see the sticky navigation bar stay in place.</p>
+</section>
+
+<section id="services">
+    <h2>Services Section</h2>
+    <p>This section demonstrates how the nav bar sticks to the top as you scroll.</p>
+</section>
+
+<section id="about">
+    <h2>About Section</h2>
+    <p>Sticky navigation bars improve user experience by keeping menus always accessible.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Section</h2>
+    <p>This is the final section. The nav bar remains visible throughout the page.</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Modal</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+    }
+
+    /* === BUTTON to OPEN MODAL === */
+    .open-btn {
+        margin: 50px auto;
+        display: block;
+        padding: 12px 20px;
+        background: #333;
+        color: white;
+        border: none;
+        font-size: 18px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* === OVERLAY BACKGROUND === */
+    .overlay {
+        position: fixed; /* Required */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        z-index: 10; /* Below modal */
+        display: none; /* Hidden initially */
+    }
+
+    /* === MODAL BOX === */
+    .modal {
+        position: fixed; /* Required for centering */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        width: 350px;
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        z-index: 20; /* On top of overlay */
+
+        display: none; /* Hidden initially */
+    }
+
+    /* === CLOSE BUTTON === */
+    .close-btn {
+        position: absolute; /* Required */
+        top: 10px;
+        right: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        background: none;
+        border: none;
+    }
+
+    /* FORM STYLING */
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: #333;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+</style>
+</head>
+<body>
+
+<button class="open-btn">Open Login Modal</button>
+
+<!-- Dark Background Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Modal Box -->
+<div class="modal" id="modal">
+    <button class="close-btn" onclick="closeModal()">✖</button>
+
+    <h2>Login</h2>
+
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+
+    <button class="login-btn">Login</button>
+</div>
+
+<script>
+    const overlay = document.getElementById("overlay");
+    const modal = document.getElementById("modal");
+
+    document.querySelector(".open-btn").onclick = function () {
+        overlay.style.display = "block";
+        modal.style.display = "block";
+    };
+
+    function closeModal() {
+        overlay.style.display = "none";
+        modal.style.display = "none";
+    }
+
+    // Close when clicking overlay
+    overlay.onclick = closeModal;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Section with Overlay</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* HERO SECTION WRAPPER */
+    .hero {
+        position: relative; /* Required */
+        width: 100%;
+        height: 350px;
+        overflow: hidden;
+    }
+
+    .hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(1px);
+    }
+
+    /* OVERLAY BOX */
+    .overlay {
+        position: absolute; /* Required */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        background: rgba(0, 0, 0, 0.5);
+        padding: 20px 35px;
+        border-radius: 8px;
+        text-align: center;
+        color: white;
+        backdrop-filter: blur(2px);
+    }
+
+    .overlay h1 {
+        margin: 0;
+        font-size: 24px;
+    }
+
+    .overlay p {
+        margin-top: 5px;
+        font-size: 14px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+    <img src="Rose.jpg" alt="Rose Image">" alt="Hero Image">
+
+    <div class="overlay">
+        <h1>Welcome to Our Website</h1>
+        <p>Your success starts here.</p>
+    </div>
+</div>
+
+</body>
+</html>

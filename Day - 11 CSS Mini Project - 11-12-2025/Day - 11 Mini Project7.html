@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floating Help Widget</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        height: 1500px; /* to show scroll */
+    }
+
+    /* Floating Widget Container */
+    .help-widget {
+        position: fixed;      /* Required */
+        bottom: 20px;         /* Required */
+        right: 20px;          /* Required */
+        z-index: 999;
+    }
+
+    /* Floating Help Button */
+    .help-btn {
+        width: 60px;
+        height: 60px;
+        background: #007bff;
+        color: white;
+        font-size: 30px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+
+        transition: transform 0.3s ease; /* Optional animation */
+    }
+
+    .help-btn:hover {
+        transform: scale(1.1);
+    }
+
+    /* Help Box */
+    .help-box {
+        position: absolute;     /* Required */
+        bottom: 70px;           /* appear above button */
+        right: 0;
+
+        width: 250px;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+        display: none;          /* Hidden by default */
+
+        transform: scale(0.8);
+        opacity: 0;
+        transition: 0.25s ease;
+    }
+
+    .help-box.show {
+        display: block;
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    .help-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Floating Help Widget -->
+<div class="help-widget">
+    
+    <!-- Help Box -->
+    <div class="help-box" id="helpBox">
+        <div class="help-title">Need Help?</div>
+        <p>How can we assist you today?</p>
+    </div>
+
+    <!-- Floating Button -->
+    <div class="help-btn" onclick="toggleHelp()">❔</div>
+</div>
+
+<script>
+    function toggleHelp() {
+        const box = document.getElementById("helpBox");
+        box.classList.toggle("show");
+    }
+</script>
+
+</body>
+</html>
